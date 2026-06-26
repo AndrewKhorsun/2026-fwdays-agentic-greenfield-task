@@ -1,0 +1,126 @@
+<!-- @startingPoint section="Kolo360" subtitle="Template editor — sections & questions accordion" viewport="1100x860" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Kolo360 — Template Editor</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-ui);font-size:var(--text-body);color:var(--ink);background:var(--paper);line-height:var(--leading-snug)}
+  .shell{display:flex;min-height:100vh}
+  .side{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--line-strong);display:flex;flex-direction:column}
+  .brand{padding:20px 20px 16px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .sdiv{height:1px;background:var(--line-strong);margin:0 12px}
+  .nav{padding:8px;flex:1;display:flex;flex-direction:column;gap:2px}
+  .nav-item{padding:8px 12px;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-muted);cursor:pointer;border:none;background:transparent;width:100%;text-align:left}
+  .nav-item.active{background:var(--green-tint-3);color:var(--green);font-weight:500}
+  .user{padding:12px 16px;border-top:1px solid var(--line-strong)}
+  .user-name{font-size:13px;font-weight:500}.user-role{font-size:12px;color:var(--ink-muted);margin-top:1px}
+  .main{flex:1;overflow-y:auto}
+  .wrap{max-width:800px;margin:0 auto;padding:0 32px 80px}
+  .topbar{padding:22px 0 18px;border-bottom:1px solid var(--line-strong);margin-bottom:24px;display:flex;align-items:center;justify-content:space-between}
+  .back{padding:5px 10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;color:var(--ink-muted);cursor:pointer;font-size:13px}
+  h1{font-size:17px;font-weight:500;margin:0}
+  .sub-meta{font-size:12px;color:var(--ink-muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+  .chip{font-size:11px;border:1px solid var(--line-strong);border-radius:6px;padding:1px 6px;color:var(--ink-muted)}
+  /* accordion */
+  .sec-card{border:1px solid var(--line-soft);border-radius:8px;background:#fff;margin-bottom:8px;overflow:hidden}
+  .sec-head{padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+  .sec-head:hover{background:#F7F6F2}
+  .sec-title{font-weight:500;font-size:14px}
+  .sec-hint{font-size:12px;color:var(--ink-muted);margin-top:2px}
+  .sec-chev{color:var(--ink-muted);font-size:16px;line-height:1}
+  .sec-body{border-top:1px solid var(--line-soft)}
+  .q-row{border-bottom:1px solid var(--line-faint)}
+  .q-head{padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:10px}
+  .q-head:hover{background:#FAFAF8}
+  .q-idx{font-family:var(--font-mono);font-size:11px;color:var(--line-strong);min-width:20px}
+  .q-text{flex:1;font-size:13px}
+  .q-type{font-size:11px;border:1px solid var(--line-strong);border-radius:6px;padding:1px 6px;color:var(--ink-muted);white-space:nowrap}
+  .q-chev{color:var(--ink-muted);font-size:14px}
+  /* expanded question */
+  .q-body{padding:0 16px 14px 46px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+  .q-field label{display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+  .q-field textarea{width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:6px;font-size:13px;background:#fff;line-height:1.5;resize:vertical;font-family:var(--font-ui)}
+  .q-field select{padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:13px;background:#fff;font-family:var(--font-ui)}
+  .q-row-fields{display:flex;gap:10px;align-items:flex-end}
+  .toggle{width:34px;height:20px;border-radius:999px;position:relative;cursor:pointer}
+  .knob{width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:3px;transition:left .12s}
+  .add-q{padding:10px 16px}
+  .btn-dashed{padding:5px 10px;border:1px dashed var(--line-strong);border-radius:6px;background:transparent;color:var(--ink-muted);cursor:pointer;font-size:12px;font-family:var(--font-ui)}
+</style></head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">Kolo360</div><div class="sdiv"></div>
+    <nav class="nav">
+      <button class="nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Cycles
+      </button>
+      <button class="nav-item active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Templates
+      </button>
+    </nav>
+    <div class="user"><div class="user-name">Irina Smirnova</div><div class="user-role">HR Manager</div></div>
+  </aside>
+  <div class="main"><div class="wrap">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="back">←</button>
+        <div>
+          <div style="font-size:17px;font-weight:500">Marina 360° (custom)</div>
+          <div class="sub-meta"><span class="chip">360°</span><span>Running cycles use their own copy of this template.</span></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--ink-muted)">Autosaved</div>
+    </div>
+
+    <!-- Section 1 — expanded -->
+    <div class="sec-card">
+      <div class="sec-head">
+        <div><div class="sec-title">Communication</div><div class="sec-hint">Questions about communication effectiveness · 4 questions</div></div>
+        <div class="sec-chev">▾</div>
+      </div>
+      <div class="sec-body">
+        <!-- Q1 expanded -->
+        <div class="q-row">
+          <div class="q-head"><span class="q-idx">01</span><span class="q-text">How clearly does the employee explain technical solutions?</span><span class="q-type">Scale</span><span class="q-chev">▾</span></div>
+          <div class="q-body">
+            <div class="q-field"><label>Question text</label><textarea rows="2">How clearly does the employee explain technical solutions?</textarea></div>
+            <div class="q-row-fields">
+              <div class="q-field"><label>Type</label><select><option selected>Scale</option><option>Open</option><option>Start/Stop/Continue</option></select></div>
+              <div class="q-field"><label>Audience</label><div style="font-size:12px;color:var(--ink-muted);padding:6px 0">manager, peer, report</div></div>
+              <div class="q-field">
+                <label>Required</label>
+                <div class="toggle" style="background:var(--green)"><div class="knob" style="left:17px"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Q2 collapsed -->
+        <div class="q-row"><div class="q-head"><span class="q-idx">02</span><span class="q-text">Give an example where their communication affected a work outcome.</span><span class="q-type">Open</span><span class="q-chev">▸</span></div></div>
+        <!-- Q3 collapsed -->
+        <div class="q-row"><div class="q-head"><span class="q-idx">03</span><span class="q-text">How does the employee behave in conflict situations?</span><span class="q-type">Open</span><span class="q-chev">▸</span></div></div>
+        <!-- Q4 collapsed -->
+        <div class="q-row" style="border-bottom:none"><div class="q-head"><span class="q-idx">04</span><span class="q-text">Rate how open the employee is to feedback.</span><span class="q-type">Scale</span><span class="q-chev">▸</span></div></div>
+        <div class="add-q"><button class="btn-dashed">+ question</button></div>
+      </div>
+    </div>
+
+    <!-- Section 2 — collapsed -->
+    <div class="sec-card">
+      <div class="sec-head">
+        <div><div class="sec-title">Technical leadership</div><div class="sec-hint">Questions about technical expertise and knowledge transfer · 3 questions</div></div>
+        <div class="sec-chev">▸</div>
+      </div>
+    </div>
+
+    <!-- Section 3 — collapsed -->
+    <div class="sec-card">
+      <div class="sec-head">
+        <div><div class="sec-title">Delivery &amp; execution</div><div class="sec-hint">Delivery, estimation, sprint discipline · 4 questions</div></div>
+        <div class="sec-chev">▸</div>
+      </div>
+    </div>
+
+    <button class="btn-dashed" style="margin-top:4px;border-radius:8px;padding:6px 12px;font-size:13px">+ section</button>
+  </div></div>
+</div>
+</body></html>

@@ -1,0 +1,123 @@
+<!-- @startingPoint section="Kolo360" subtitle="New cycle — subject, template picker, reviewers, deadline" viewport="1100x900" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Kolo360 — New Cycle</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-ui);font-size:var(--text-body);color:var(--ink);background:var(--paper);line-height:var(--leading-snug)}
+  .shell{display:flex;min-height:100vh}
+  /* sidebar */
+  .side{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--line-strong);display:flex;flex-direction:column}
+  .brand{padding:20px 20px 16px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .div{height:1px;background:var(--line-strong);margin:0 12px}
+  .nav{padding:8px;flex:1;display:flex;flex-direction:column;gap:2px}
+  .nav-item{padding:8px 12px;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-muted);cursor:pointer;border:none;background:transparent;width:100%;text-align:left}
+  .nav-item.active{background:var(--green-tint-3);color:var(--green);font-weight:500}
+  .user{padding:12px 16px;border-top:1px solid var(--line-strong)}
+  .user-name{font-size:13px;font-weight:500}.user-role{font-size:12px;color:var(--ink-muted);margin-top:1px}
+  /* main */
+  .main{flex:1;overflow-y:auto}
+  .wrap{max-width:760px;margin:0 auto;padding:0 32px 80px}
+  .topbar{padding:22px 0 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line-strong);margin-bottom:32px}
+  .back{padding:5px 10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;color:var(--ink-muted);cursor:pointer;font-size:13px}
+  h1{font-size:17px;font-weight:500;margin:0}
+  /* sections */
+  .sec-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);margin-bottom:14px}
+  .divider{height:1px;background:var(--line-soft);margin:28px 0}
+  .field-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+  .field label{display:block;font-size:13px;color:var(--ink-muted);margin-bottom:5px}
+  .field input,.field select{width:100%;max-width:400px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink);font-family:var(--font-ui);font-size:14px}
+  /* template cards */
+  .tpl-card{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;cursor:pointer;margin-bottom:6px;transition:border-color .12s}
+  .tpl-card.sel{border:2px solid var(--green);background:var(--green-tint-1)}
+  .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-strong);flex-shrink:0;margin-top:2px;transition:border .12s}
+  .dot.sel{border:5px solid var(--green)}
+  .tpl-name{font-weight:500;font-size:14px}
+  .tpl-meta{display:flex;gap:8px;align-items:center;margin-top:3px}
+  .chip{font-size:11px;border:1px solid var(--line-strong);border-radius:6px;padding:1px 6px;color:var(--ink-muted)}
+  .tpl-q{font-size:12px;color:var(--ink-muted);white-space:nowrap}
+  /* reviewer rows */
+  .rv-row{display:grid;grid-template-columns:1fr 114px 130px 1fr 34px;gap:8px;align-items:end;padding:12px;background:#fff;border:1px solid var(--line-soft);border-radius:8px;margin-bottom:8px}
+  .rv-label{display:block;font-size:11px;color:var(--ink-muted);margin-bottom:4px}
+  .rv-row input,.rv-row select{width:100%;padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:13px;background:var(--paper);font-family:var(--font-ui);color:var(--ink)}
+  .ch-group{display:flex;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden}
+  .ch-btn{flex:1;padding:6px;font-size:12px;border:none;cursor:pointer;background:#fff;color:var(--ink-muted);font-family:var(--font-ui)}
+  .ch-btn.sel{background:var(--green);color:#fff;font-weight:500}
+  .rv-del{padding:6px 7px;border:1px solid var(--line-soft);border-radius:6px;background:#fff;color:var(--ink-muted);cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center}
+  /* footer */
+  .footer{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+  .btn-sec{padding:8px 16px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink-muted);cursor:pointer;font-size:13px}
+  .btn-pri{padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:500;font-size:13px}
+</style></head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">Kolo360</div><div class="div"></div>
+    <nav class="nav">
+      <button class="nav-item active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Cycles
+      </button>
+      <button class="nav-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Templates
+      </button>
+    </nav>
+    <div class="user"><div class="user-name">Irina Smirnova</div><div class="user-role">HR Manager</div></div>
+  </aside>
+  <div class="main"><div class="wrap">
+    <div class="topbar">
+      <button class="back">←</button>
+      <h1>New cycle</h1>
+    </div>
+
+    <div class="sec-label">Subject</div>
+    <div class="field-grid">
+      <div class="field"><label>Name</label><input value="Марина Соколова"></div>
+      <div class="field"><label>Role <span style="color:var(--line-strong);font-size:11px">(optional)</span></label><input value="Senior Engineer"></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">Template</div>
+    <div style="margin-bottom:28px">
+      <div class="tpl-card sel">
+        <div class="dot sel"></div>
+        <div><div class="tpl-name">360° Feedback</div><div class="tpl-meta"><span class="chip">360°</span><span class="tpl-q">5 sections · 24 q</span></div></div>
+      </div>
+      <div class="tpl-card">
+        <div class="dot"></div>
+        <div><div class="tpl-name">Performance Review</div><div class="tpl-meta"><span class="chip">Performance</span><span class="tpl-q">4 sections · 18 q</span></div></div>
+      </div>
+      <div class="tpl-card">
+        <div class="dot"></div>
+        <div><div class="tpl-name">Probation Check-in</div><div class="tpl-meta"><span class="chip">Probation</span><span class="tpl-q">3 sections · 12 q</span></div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">Reviewers</div>
+    <div class="rv-row">
+      <div><span class="rv-label">Name</span><input value="Olga Kaminskaya"></div>
+      <div><span class="rv-label">Relation</span><select><option>manager</option><option>peer</option><option>report</option><option>self</option></select></div>
+      <div><span class="rv-label">Channel</span><div class="ch-group"><button class="ch-btn">web</button><button class="ch-btn sel">telegram</button></div></div>
+      <div><span class="rv-label">Contact</span><input value="@okaminskaya" style="font-family:var(--font-mono)"></div>
+      <div><button class="rv-del"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
+    </div>
+    <div class="rv-row">
+      <div><span class="rv-label">Name</span><input value="Andrey Lebedev"></div>
+      <div><span class="rv-label">Relation</span><select><option>manager</option><option selected>peer</option><option>report</option><option>self</option></select></div>
+      <div><span class="rv-label">Channel</span><div class="ch-group"><button class="ch-btn sel">web</button><button class="ch-btn" style="border-left:1px solid var(--line-strong)">telegram</button></div></div>
+      <div><span class="rv-label">Contact</span><input value="lebedev@co.ru" style="font-family:var(--font-mono)"></div>
+      <div><button class="rv-del"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
+    </div>
+    <button style="padding:6px 12px;border:1px dashed var(--line-strong);border-radius:8px;background:transparent;color:var(--ink-muted);cursor:pointer;font-size:13px;font-family:var(--font-ui)">+ Add reviewer</button>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
+      <label style="font-size:13px;color:var(--ink-muted)">Deadline</label>
+      <input type="date" value="2026-06-25" style="padding:6px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font-size:13px;color:var(--ink);font-family:var(--font-ui)">
+    </div>
+    <div class="divider"></div>
+    <div class="footer">
+      <button class="btn-sec">Save draft</button>
+      <button class="btn-pri">Launch cycle</button>
+    </div>
+  </div></div>
+</div>
+</body></html>

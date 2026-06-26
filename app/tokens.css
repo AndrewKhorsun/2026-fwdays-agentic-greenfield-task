@@ -1,0 +1,134 @@
+/* Kolo360 design tokens.
+   Ported from docs/design-system/tokens/*. These raw CSS variables are the
+   canonical values; components reference them directly (e.g. var(--green)),
+   and globals.css maps a curated subset into Tailwind's @theme for utilities.
+
+   Font families resolve to the next/font variables wired up in app/layout.tsx
+   (--font-inter / --font-source-serif / --font-jetbrains-mono) with graceful
+   system fallbacks, so they work even before the webfonts load. */
+
+:root {
+  /* ── Families ──────────────────────────────────────────────
+     Inter          — UI chrome & data.
+     Source Serif 4 — report prose & section headings only.
+     JetBrains Mono — IDs, contacts, scale values, source codes. */
+  --font-ui: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", "Lora", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* ── Base neutrals ─────────────────────────────────────────
+     A warm, paper-like greyscale. Never pure white/black. */
+  --paper: #faf9f6; /* app background */
+  --surface: #ffffff; /* cards, sidebar, dialogs */
+  --ink: #1a1a18; /* primary text, scale dots */
+  --ink-muted: #5b5a55; /* secondary text, labels, captions */
+
+  /* Borders & hairlines, light → strong */
+  --line-faint: #f2f1ee; /* row dividers inside cards */
+  --line-soft: #e8e7e3; /* default card borders */
+  --line: #e0ded8; /* progress tracks */
+  --line-strong: #c9c7bf; /* inputs, sidebar divider, emphasised borders */
+  --dot-empty: #dedcd5; /* unfilled scale dots */
+
+  /* ── Brand green ───────────────────────────────────────────
+     A single deep evergreen carries every primary action. */
+  --green: #2e5e4e; /* primary buttons, active state, selection */
+  --green-ink: #1e6b41; /* green text on light tints (approved, done) */
+  --green-tint-1: #f5faf8; /* selected card fill */
+  --green-tint-2: #f0f7f4; /* highlighted section / selected option fill */
+  --green-tint-3: #ebf4f0; /* active nav item fill */
+  --green-tint-4: #eefaf2; /* success badge fill */
+  --green-line: #b8ddd2; /* highlighted section outline */
+  --green-line-2: #b8e0c9; /* approved banner border */
+
+  /* ── Semantic status ───────────────────────────────────────
+     Muted, low-chroma. Used only in badges & flags. */
+  --warn-fill: #fef9ec;
+  --warn-ink: #92690e;
+  --danger-fill: #fdeeed;
+  --danger-ink: #8b2e28;
+  --neutral-fill: #f2f2f1; /* draft / sent / low-coverage chip */
+
+  /* ── Semantic aliases (prefer these in product code) ──────── */
+  --bg-app: var(--paper);
+  --surface-card: var(--surface);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-muted);
+  --border-default: var(--line-soft);
+  --border-input: var(--line-strong);
+  --accent: var(--green);
+  --accent-text: var(--green-ink);
+  --focus-ring: var(--green);
+
+  /* ── Type scale (px) ───────────────────────────────────────
+     UI runs small and dense; the report runs large and airy. */
+  --text-xs: 11px; /* uppercase labels, badges, mono meta */
+  --text-sm: 12px; /* captions, table meta */
+  --text-base: 13px; /* dense table cells, controls */
+  --text-body: 14px; /* default body */
+  --text-md: 15px; /* dialog titles, sidebar brand */
+  --text-lg: 17px; /* page (h1) titles */
+  --text-xl: 19px; /* respondent section title */
+  --text-serif: 17px; /* report body prose (serif) */
+  --text-serif-h: 20px; /* report section heading (serif) */
+
+  /* ── Weights ───────────────────────────────────────────────
+     400 body, 500 for nearly all emphasis, 600 only for the
+     wordmark. No bold (700) in UI. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ── Line heights ────────────────────────────────────────── */
+  --leading-tight: 1.2; /* headings */
+  --leading-snug: 1.45; /* UI body */
+  --leading-normal: 1.55; /* secondary text */
+  --leading-relaxed: 1.75; /* report serif prose */
+
+  /* Uppercase label treatment (section eyebrows, table heads) */
+  --label-size: 11px;
+  --label-spacing: 0.05em;
+  --label-transform: uppercase;
+
+  /* ── Spacing scale (px) — roughly a 4px base ──────────────── */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 16px;
+  --space-8: 20px;
+  --space-9: 24px;
+  --space-10: 32px;
+  --space-11: 40px;
+  --space-12: 44px;
+
+  /* ── Radii ─────────────────────────────────────────────────
+     6px small controls/chips, 8px cards/inputs/buttons/dialogs. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ── Borders — 1px hairlines; selection promotes to 2px ───── */
+  --border-width: 1px;
+  --border-width-sel: 2px;
+
+  /* ── Elevation — reserved for overlays only ───────────────── */
+  --shadow-dialog: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  /* ── Motion — quick, functional, ease-out, no bounce ──────── */
+  --motion-fast: 120ms;
+  --motion-mid: 250ms;
+  --motion-slow: 300ms;
+  --ease: ease-out;
+
+  /* ── Layout widths ───────────────────────────────────────── */
+  --sidebar-width: 220px;
+  --content-narrow: 640px; /* respondent form, dialogs */
+  --content-form: 760px; /* new cycle, template editor */
+  --content-wide: 1100px; /* lists, detail, report */
+}

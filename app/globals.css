@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Map the Kolo360 design tokens into Tailwind's theme so utilities like
+   `bg-paper`, `text-ink`, `border-line-soft`, `bg-accent`, `font-serif`,
+   `rounded-md`, and `text-ink-muted` stay on-brand. Components may still
+   reference the raw `var(--token)` values directly. */
+@theme inline {
+  /* Fonts — grounded in the next/font variables (see app/layout.tsx). */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Neutrals */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+
+  /* Borders / hairlines */
+  --color-line-faint: var(--line-faint);
+  --color-line-soft: var(--line-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-dot-empty: var(--dot-empty);
+
+  /* Brand green + tints */
+  --color-accent: var(--green);
+  --color-accent-ink: var(--green-ink);
+  --color-green-tint-1: var(--green-tint-1);
+  --color-green-tint-2: var(--green-tint-2);
+  --color-green-tint-3: var(--green-tint-3);
+  --color-green-tint-4: var(--green-tint-4);
+  --color-green-line: var(--green-line);
+
+  /* Status */
+  --color-warn-fill: var(--warn-fill);
+  --color-warn-ink: var(--warn-ink);
+  --color-danger-fill: var(--danger-fill);
+  --color-danger-ink: var(--danger-ink);
+  --color-neutral-fill: var(--neutral-fill);
+
+  /* Radii — two workhorse values match the design system. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  /* Overlay shadows (flat surfaces stay border-only). */
+  --shadow-dialog: 0 8px 32px rgb(0 0 0 / 0.12);
+  --shadow-toast: 0 4px 16px rgb(0 0 0 / 0.18);
+
+  /* Content widths as max-width utilities (max-w-narrow / -form / -wide). */
+  --container-narrow: 640px;
+  --container-form: 760px;
+  --container-wide: 1100px;
+}
+
+/* Kolo360 is light-only in v1; keep tokens semantic but do not auto-invert. */
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--leading-snug);
+  /* Tabular numerals for all counts, scores, and dates. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible focus on every interactive element: 2px accent ring. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Small letter-spaced eyebrow/label treatment (SUBJECT, REVIEWERS, …). */
+.label-eyebrow {
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  text-transform: var(--label-transform);
+  color: var(--ink-muted);
+  font-weight: var(--weight-medium);
+}
+
+/* Motion is functional; respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
